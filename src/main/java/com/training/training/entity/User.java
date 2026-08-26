@@ -26,9 +26,6 @@ public class User {
     @Column(name = "full_name", nullable = false)
     private String fullName;
 
-    @Column(unique = true)
-    private String email;
-
     @Valid
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "phone_numbers", columnDefinition = "jsonb", nullable = false)

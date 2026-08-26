@@ -1,8 +1,6 @@
 package com.training.training.entity;
 
-import com.training.training.entity.enums.VerificationPurpose;
 import com.training.training.entity.enums.VerificationStatus;
-import com.training.training.entity.enums.VerificationType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,29 +21,16 @@ public class Verification {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private VerificationType type;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private VerificationPurpose purpose;
+    @Column(name = "phone_number", nullable = false)
+    private String phoneNumber;
 
-    @Column(nullable = false)
-    private String value;
-
-    @Column(name = "otp_hash")
-    private String otpHash;
-
-    @Column(name = "token_hash")
-    private String tokenHash;
+    @Column(name = "otp")
+    private String otp;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private VerificationStatus status;
-
-    @Column(name = "failed_attempts", nullable = false)
-    private int failedAttempts = 0;
 
     @Column(name = "expires_at", nullable = false)
     private LocalDateTime expiresAt;
@@ -59,6 +44,4 @@ public class Verification {
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    @Column(name = "updated_at", insertable = false, updatable = false)
-    private LocalDateTime updatedAt;
 }

@@ -18,12 +18,16 @@ public class Address {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id")
-    private CustomerProfile customer;
+    private Customer customer;
 
     private String label;
 
     @Column(nullable = false)
+    private String country;
+
+    @Column(nullable = false)
     private String city;
+
 
     @Column(nullable = false)
     private String street;

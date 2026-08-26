@@ -1,39 +1,37 @@
 package com.training.training.entity;
 
-import com.training.training.entity.enums.VehicleType;
+import com.training.training.entity.enums.Gender;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
+import java.util.ArrayList;
+import java.util.List;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "vehicle")
+@Table(name = "customer")
 @Getter
 @Setter
-public class Vehicle {
+public class Customer {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "driver_id", nullable = false)
-    private DriverProfile driver;
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @MapsId
+    @JoinColumn(name = "id")
+    private User user;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private VehicleType type;
+    @Column(name = "gender")
+    private Gender gender;
 
-    @Column(name = "plate_number", unique = true)
-    private String plateNumber;
+    @Column(name = "date_of_birth")
+    private LocalDate dateOfBirth;
 
-    private String model;
-
-    private String color;
-
-    @Column(nullable = false)
-    private boolean active;
+    @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
+    private List<Address> addresses = new ArrayList<>();
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;

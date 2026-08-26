@@ -1,19 +1,17 @@
 package com.training.training.entity;
 
-import com.training.training.entity.enums.Gender;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import java.util.ArrayList;
-import java.util.List;
+
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "customer_profile")
+@Table(name = "driver")
 @Getter
 @Setter
-public class CustomerProfile {
+public class Driver {
 
     @Id
     private Long id;
@@ -23,18 +21,11 @@ public class CustomerProfile {
     @JoinColumn(name = "id")
     private User user;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "gender")
-    private Gender gender;
+    @Column(name = "license_number", nullable = false, unique = true)
+    private String licenseNumber;
 
-    @Column(name = "date_of_birth")
-    private LocalDate dateOfBirth;
-
-    @Column(name = "loyalty_points", nullable = false)
-    private Integer loyaltyPoints = 0;
-
-    @OneToMany(mappedBy = "customer", fetch = FetchType.LAZY)
-    private List<Address> addresses = new ArrayList<>();
+    @Column(name = "license_expiry_date", nullable = false)
+    private LocalDate licenseExpiryDate;
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;

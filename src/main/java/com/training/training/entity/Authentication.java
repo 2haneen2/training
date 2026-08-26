@@ -20,14 +20,8 @@ public class Authentication {
     @JoinColumn(name = "id")
     private User user;
 
-    @Column(name = "failed_login_attempts", nullable = false)
-    private int failedLoginAttempts = 0;
-
-    @Column(name = "locked_until")
-    private LocalDateTime lockedUntil;
-
-    @Column(name = "last_login_at")
-    private LocalDateTime lastLoginAt;
+    @Column(nullable = false)
+    private String password;
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
